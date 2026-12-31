@@ -53,5 +53,8 @@ projects:
       buildCommand: npm install && npm run build
       startCommand: npm run start
       healthCheckPath: /api/health
+      domains:
+      - cullinari.com
+      - www.cullinari.com
       autoDeployTrigger: commit
       rootDir: .
