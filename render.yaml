@@ -1,59 +1,60 @@
-services:
-  - type: web
-    name: cullinari-home
-    runtime: node
-    plan: free
-    buildCommand: npm install --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: APP_URL
-        value: https://cullinari.com
-      # gridfs = uploads stored in MongoDB (free plan). Change to "disk" only after attaching
-      # a persistent disk (paid plan) and setting UPLOAD_DIR to its mount path.
-      - key: STORAGE_DRIVER
-        value: gridfs
-      - key: MONGODB_URI
+# Exported from Render on 2026-12-31T15:52:09Z
+version: "1"
+projects:
+- name: My project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: cullinari-home
+      runtime: node
+      repo: https://github.com/davidfaloye/cullinari-home
+      plan: free
+      envVars:
+      - key: MAIL_FROM
         sync: false
-      - key: JWT_SECRET
-        generateValue: true
-      - key: ENCRYPTION_KEY
-        sync: false
-      - key: PAYSTACK_SECRET_KEY
-        sync: false
-      - key: PAYSTACK_PLAN_STARTER
-        sync: false
-      - key: PAYSTACK_PLAN_GROWTH
-        sync: false
-      - key: PAYSTACK_PLAN_PRO
-        sync: false
-      # resend = HTTPS email API (works on the free plan). smtp is blocked on Render free web services.
       - key: MAIL_DRIVER
-        value: resend
+        sync: false
       - key: RESEND_API_KEY
         sync: false
-      - key: SMTP_HOST
+      - key: SMTP_USER
         sync: false
       - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
         sync: false
-      - key: MAIL_FROM
+      - key: SMTP_HOST
+        sync: false
+      - key: UPLOAD_DIR
+        sync: false
+      - key: STORAGE_DRIVER
+        sync: false
+      - key: APP_URL
         sync: false
       - key: MAIL_REPLY_TO
         sync: false
       - key: TEAM_EMAIL
         sync: false
-
-# To use a persistent disk later (requires a paid plan):
-#   1. Change `plan: free` to `plan: starter`.
-#   2. Add under the service:
-#        disk:
-#          name: uploads
-#          mountPath: /var/data
-#          sizeGB: 1
-#   3. Set STORAGE_DRIVER=disk and add UPLOAD_DIR=/var/data/uploads.
+      - key: PAYSTACK_PLAN_PRO
+        sync: false
+      - key: PAYSTACK_PLAN_GROWTH
+        sync: false
+      - key: PAYSTACK_PLAN_STARTER
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      region: virginia
+      buildCommand: npm install && npm run build
+      startCommand: npm run start
+      healthCheckPath: /api/health
+      domains:
+      - cullinari.com
+      - www.cullinari.com
+      autoDeployTrigger: commit
+      rootDir: .
